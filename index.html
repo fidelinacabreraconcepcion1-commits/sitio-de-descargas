@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Reino de la Noche Azul — Descarga Oficial (Android & Windows)</title>
+  <meta name="description" content="Descarga oficial de El Reino de la Noche Azul para Android (.APK) y Windows (.EXE / .ZIP). Embárcate en un RPG de acción y fantasía nocturna." />
+
+  <!-- Favicon SVG personalizado idéntico al emblema 'R' con destello estelar -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322e88a'/%3E%3Cstop offset='50%25' stop-color='%2324c4b8'/%3E%3Cstop offset='100%25' stop-color='%233888ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='%2302040f'/%3E%3Cpath d='M32 94V26h30c16 0 26 9 26 22 0 10-6 17-16 20l18 26H71L55 70H48v24H32zm16-38h13c7 0 11-3 11-8s-4-8-11-8H48v16z' fill='%230a1845' transform='translate(5,5)'/%3E%3Cpath d='M32 94V26h30c16 0 26 9 26 22 0 10-6 17-16 20l18 26H71L55 70H48v24H32zm16-38h13c7 0 11-3 11-8s-4-8-11-8H48v16z' fill='%231d4ed8' transform='translate(2.5,2.5)'/%3E%3Cpath d='M32 94V26h30c16 0 26 9 26 22 0 10-6 17-16 20l18 26H71L55 70H48v24H32zm16-38h13c7 0 11-3 11-8s-4-8-11-8H48v16z' fill='url(%23g)'/%3E%3Cpath d='M88 18 L91 29 L102 32 L91 35 L88 46 L85 35 L74 32 L85 29 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (títulos épicos) e Inter (interfaz legible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            void: '#02040f',
+            abyss: '#071024',
+            midnight: '#0a1845',
+            cyanNeon: '#24c4b8',
+            azureNeon: '#3888ff',
+            emeraldNeon: '#22e88a',
+            arcanePurple: '#9b46ff',
+          },
+          animation: {
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 5s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #02040f;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Superficie Glassmorphism nocturna */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(10, 24, 69, 0.42), rgba(7, 16, 36, 0.72));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 136, 255, 0.22);
+      box-shadow: 0 12px 40px -10px rgba(2, 4, 15, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-panel-hover {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-panel-hover:hover {
+      transform: translateY(-5px);
+      border-color: rgba(36, 196, 184, 0.55);
+      box-shadow: 0 20px 50px -12px rgba(36, 196, 184, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    }
+
+    /* Esfera Púrpura ambiental */
+    .hollow-purple-orb {
+      background: radial-gradient(circle at 35% 35%, #e9d5ff 0%, #9b46ff 35%, #4c1d95 70%, rgba(2, 4, 15, 0) 100%);
+      box-shadow: 0 0 65px 18px rgba(155, 70, 255, 0.45), inset 0 0 25px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Resplandores de botones principales */
+    .btn-android {
+      background: linear-gradient(135deg, #22e88a 0%, #24c4b8 100%);
+      box-shadow: 0 8px 28px -4px rgba(34, 232, 138, 0.4);
+      transition: all 0.25s ease;
+    }
+    .btn-android:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px -2px rgba(34, 232, 138, 0.58);
+    }
+
+    .btn-windows {
+      background: linear-gradient(135deg, #24c4b8 0%, #3888ff 100%);
+      box-shadow: 0 8px 28px -4px rgba(56, 136, 255, 0.42);
+      transition: all 0.25s ease;
+    }
+    .btn-windows:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px -2px rgba(56, 136, 255, 0.6);
+    }
+
+    /* Degradado de texto épico */
+    .text-gradient-night {
+      background: linear-gradient(135deg, #ffffff 10%, #24c4b8 55%, #3888ff 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #02040f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0a1845;
+      border-radius: 9999px;
+      border: 1px solid #24c4b8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyanNeon selection:text-void">
+
+  <!-- Lienzo de fondo animado: estrellas titilantes y luciérnagas azules/esmeralda -->
+  <canvas id="night-sky-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Halos atmosféricos de profundidad -->
+  <div class="fixed top-[-12%] left-[-8%] w-[480px] h-[480px] rounded-full bg-azureNeon/15 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-15%] right-[-10%] w-[520px] h-[520px] rounded-full bg-arcanePurple/15 blur-[140px] pointer-events-none z-0"></div>
+
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+  <header class="sticky top-0 z-40 border-b border-azureNeon/15 bg-void/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Marca y Logotipo SVG 'R' con destello estelar -->
+      <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="relative w-11 h-11 rounded-xl bg-abyss border border-cyanNeon/40 p-1 shadow-lg shadow-cyanNeon/20 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Logotipo El Reino de la Noche Azul">
+            <defs>
+              <linearGradient id="logoGradHeader" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22e88a" />
+                <stop offset="50%" stop-color="#24c4b8" />
+                <stop offset="100%" stop-color="#3888ff" />
+              </linearGradient>
+              <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="120" height="120" rx="24" fill="#02040f" />
+            <!-- Capas de sombra 3D azules -->
+            <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="#0a1845" transform="translate(6, 6)" />
+            <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="#1d4ed8" transform="translate(3, 3)" />
+            <!-- Letra R principal con degradado verde-cian-azul -->
+            <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="url(#logoGradHeader)" />
+            <!-- Destello estelar blanco de 4 puntas -->
+            <path d="M89 15 L92.2 27.8 L105 31 L92.2 34.2 L89 47 L85.8 34.2 L73 31 L85.8 27.8 Z" fill="#ffffff" filter="url(#starGlow)" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-base sm:text-lg tracking-wider text-white block leading-tight">
+            EL REINO DE LA NOCHE AZUL
+          </span>
+          <span class="text-xs text-cyanNeon font-medium tracking-widest uppercase">Portal Oficial de Descarga</span>
+        </div>
+      </a>
+
+      <!-- Enlaces rápidos en escritorio -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#descargas" class="hover:text-emeraldNeon transition-colors">Descargas</a>
+        <a href="#caracteristicas" class="hover:text-cyanNeon transition-colors">Características</a>
+        <a href="#requisitos" class="hover:text-azureNeon transition-colors">Requisitos</a>
+        <button onclick="openModal('modal-install-hub')" class="px-4 py-2 rounded-xl bg-midnight/80 border border-arcanePurple/40 text-purple-200 hover:border-arcanePurple hover:text-white transition-all">
+          Guía de Instalación
+        </button>
+      </nav>
+
+      <!-- Botón móvil rápido -->
+      <div class="flex md:hidden">
+        <a href="#descargas" class="px-3.5 py-2 rounded-xl bg-cyanNeon/20 border border-cyanNeon/40 text-cyanNeon text-xs font-semibold">
+          Descargar
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- 1. HERO PRINCIPAL -->
+    <section id="descargas" class="pt-12 pb-20 sm:pt-16 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- Insignias de versión y disponibilidad -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-midnight/80 border border-cyanNeon/30 mb-7 shadow-lg shadow-void">
+          <span class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emeraldNeon">
+            <span class="w-2 h-2 rounded-full bg-emeraldNeon animate-ping"></span>
+            v1.0 · Edición Oficial
+          </span>
+          <span class="text-slate-600">|</span>
+          <span class="text-xs font-medium text-cyanNeon">Disponible para Android y Windows</span>
+        </div>
+
+        <!-- Título Épico -->
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6 text-gradient-night drop-shadow-[0_4px_24px_rgba(36,196,184,0.25)]">
+          El Reino de la Noche Azul
+        </h1>
+
+        <!-- Subtítulo envolvente -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10 font-light">
+          Adéntrate en un universo de fantasía nocturna donde la luz estelar resiste ante la oscuridad eterna. Domina el acero, explora mundos sumergidos en eclipse y desata técnicas arcanas devastadoras como la <span class="text-purple-300 font-semibold">Esfera Púrpura</span> para reconquistar el trono.
+        </p>
+
+        <!-- Emblema flotante decorativo con aura de Esfera Púrpura -->
+        <div class="relative w-24 h-24 mx-auto mb-10 animate-float">
+          <div class="absolute inset-0 rounded-full hollow-purple-orb opacity-55 blur-md scale-110"></div>
+          <div class="relative w-full h-full rounded-2xl bg-void/90 border border-arcanePurple/60 p-2.5 shadow-2xl flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+              <defs>
+                <linearGradient id="logoGradHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#22e88a" />
+                  <stop offset="50%" stop-color="#24c4b8" />
+                  <stop offset="100%" stop-color="#3888ff" />
+                </linearGradient>
+              </defs>
+              <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="#0a1845" transform="translate(6, 6)" />
+              <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="#1d4ed8" transform="translate(3, 3)" />
+              <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="url(#logoGradHero)" />
+              <path d="M89 15 L92.2 27.8 L105 31 L92.2 34.2 L89 47 L85.8 34.2 L73 31 L85.8 27.8 Z" fill="#ffffff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOS TARJETAS PRINCIPALES DE DESCARGA DIRECTA -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto mt-4">
+        
+        <!-- TARJETA 1: DESCARGA ANDROID (.APK) -->
+        <div class="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-emeraldNeon/30">
+          <!-- Brillo superior -->
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emeraldNeon via-cyanNeon to-transparent"></div>
+          
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-emeraldNeon/15 border border-emeraldNeon/40 text-emeraldNeon flex items-center justify-center">
+                  <!-- Icono SVG Android -->
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.523 15.3414C16.9685 15.3414 16.518 14.8909 16.518 14.3364C16.518 13.7819 16.9685 13.3314 17.523 13.3314C18.0775 13.3314 18.528 13.7819 18.528 14.3364C18.528 14.8909 18.0775 15.3414 17.523 15.3414ZM6.477 15.3414C5.9225 15.3414 5.472 14.8909 5.472 14.3364C5.472 13.7819 5.9225 13.3314 6.477 13.3314C7.0315 13.3314 7.482 13.7819 7.482 14.3364C7.482 14.8909 7.0315 15.3414 6.477 15.3414ZM17.8825 9.2989L19.894 5.8149C20.006 5.6209 19.9395 5.3729 19.7455 5.2609C19.5515 5.1489 19.3035 5.2154 19.1915 5.4094L17.155 8.9369C15.631 8.2414 13.875 7.8494 12 7.8494C10.125 7.8494 8.369 8.2414 6.845 8.9369L4.8085 5.4094C4.6965 5.2154 4.4485 5.1489 4.2545 5.2609C4.0605 5.3729 3.994 5.6209 4.106 5.8149L6.1175 9.2989C2.662 11.1764 0.3435 14.6964 0 18.8494H24C23.6565 14.6964 21.338 11.1764 17.8825 9.2989Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-emeraldNeon">Edición Móvil</span>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white">Android (.APK)</h2>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emeraldNeon/15 text-emeraldNeon border border-emeraldNeon/30">
+                v1.0 Oficial
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Paquete optimizado con controles táctiles ergonómicos, respuesta háptica y rendimiento fluido a 60 FPS en pantallas panorámicas.
+            </p>
+
+            <!-- Metadatos técnicos -->
+            <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-void/65 border border-slate-800/90 text-center mb-6">
+              <div>
+                <span class="block text-[11px] text-slate-400 uppercase">Tamaño</span>
+                <span class="font-semibold text-sm text-white">~28 MB</span>
+              </div>
+              <div class="border-x border-slate-800">
+                <span class="block text-[11px] text-slate-400 uppercase">Sistema</span>
+                <span class="font-semibold text-sm text-emeraldNeon">Android 8.0+</span>
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-400 uppercase">Formato</span>
+                <span class="font-semibold text-sm text-white">.APK Directo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Enlace configurable para APK real -->
+            <a
+              id="btn-download-apk"
+              href="#descargar-apk"
+              download="El-Reino-de-la-Noche-Azul.apk"
+              onclick="handleDownloadClick(event, 'Android (.APK)', 'El-Reino-de-la-Noche-Azul.apk')"
+              class="btn-android w-full py-4 px-6 rounded-2xl font-bold text-void flex items-center justify-center gap-3 text-base shadow-lg cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Descargar para Android (.APK)</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="openModal('modal-android')"
+              class="w-full py-2.5 px-4 rounded-xl bg-abyss/80 hover:bg-midnight/90 border border-emeraldNeon/25 text-xs sm:text-sm font-medium text-emerald-200 flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg class="w-4 h-4 text-emeraldNeon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+              </svg>
+              <span>¿Cómo activar "Instalar aplicaciones desconocidas"?</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TARJETA 2: DESCARGA WINDOWS (.EXE / .ZIP) -->
+        <div class="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden border-azureNeon/30">
+          <!-- Brillo superior -->
+          <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyanNeon via-azureNeon to-arcanePurple"></div>
+
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 p-3 rounded-2xl bg-azureNeon/15 border border-azureNeon/40 text-azureNeon flex items-center justify-center">
+                  <!-- Icono SVG Windows -->
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-azureNeon">Edición Escritorio</span>
+                  <h2 class="text-xl sm:text-2xl font-bold text-white">Windows (.EXE / .ZIP)</h2>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-azureNeon/15 text-azureNeon border border-azureNeon/30">
+                64-Bit
+              </span>
+            </div>
+
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Versión completa para PC en formato 16:9 nativo, soporte total de teclado, efectos visuales de alta definición y audio envolvente.
+            </p>
+
+            <!-- Metadatos técnicos -->
+            <div class="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-void/65 border border-slate-800/90 text-center mb-6">
+              <div>
+                <span class="block text-[11px] text-slate-400 uppercase">Tamaño</span>
+                <span class="font-semibold text-sm text-white">~45 MB</span>
+              </div>
+              <div class="border-x border-slate-800">
+                <span class="block text-[11px] text-slate-400 uppercase">Sistema</span>
+                <span class="font-semibold text-sm text-azureNeon">Win 10/11 (64b)</span>
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-400 uppercase">Formato</span>
+                <span class="font-semibold text-sm text-white">.ZIP / .EXE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Enlace configurable para Windows real -->
+            <a
+              id="btn-download-windows"
+              href="#descargar-windows"
+              download="El-Reino-de-la-Noche-Azul-Windows.zip"
+              onclick="handleDownloadClick(event, 'Windows (.ZIP / .EXE)', 'El-Reino-de-la-Noche-Azul-Windows.zip')"
+              class="btn-windows w-full py-4 px-6 rounded-2xl font-bold text-void flex items-center justify-center gap-3 text-base shadow-lg cursor-pointer"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Descargar para Windows (.ZIP)</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="openModal('modal-windows')"
+              class="w-full py-2.5 px-4 rounded-xl bg-abyss/80 hover:bg-midnight/90 border border-azureNeon/25 text-xs sm:text-sm font-medium text-blue-200 flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg class="w-4 h-4 text-azureNeon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Guía rápida de extracción y ejecución en PC</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones secundarios opcionales -->
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <button
+          type="button"
+          onclick="openModal('modal-install-hub')"
+          class="px-5 py-2.5 rounded-xl glass-panel hover:border-cyanNeon/50 text-sm font-medium text-slate-200 flex items-center gap-2 transition-all"
+        >
+          <svg class="w-4 h-4 text-cyanNeon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Guía de Instalación Completa</span>
+        </button>
+
+        <a
+          href="#demo-web"
+          onclick="openModal('modal-web-preview')"
+          class="px-5 py-2.5 rounded-xl bg-arcanePurple/15 hover:bg-arcanePurple/25 border border-arcanePurple/45 text-sm font-medium text-purple-200 flex items-center gap-2 transition-all"
+        >
+          <span class="w-2.5 h-2.5 rounded-full bg-arcanePurple shadow-[0_0_10px_#9b46ff]"></span>
+          <span>Vista Previa & Controles Web</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. CARACTERÍSTICAS DESTACADAS DEL JUEGO (GLASSMORPHISM) -->
+    <section id="caracteristicas" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-azureNeon/10">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanNeon">Jugabilidad & Universo</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
+          Forjado para la Noche Eterna
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Cada mecánica ha sido calibrada para ofrecer precisión táctica, espectáculo visual y una inmersión profunda tanto en móvil como en escritorio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Característica 1: Combate Dinámico y Esfera Púrpura -->
+        <article class="glass-panel glass-panel-hover rounded-3xl p-7 relative overflow-hidden group">
+          <div class="w-14 h-14 rounded-2xl bg-arcanePurple/20 border border-arcanePurple/50 flex items-center justify-center mb-6 relative">
+            <div class="w-7 h-7 rounded-full hollow-purple-orb group-hover:scale-110 transition-transform"></div>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">
+            Combate Dinámico y Esfera Púrpura
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Encadena combos fluidos alternando entre <strong>ataques ligeros</strong> de alta velocidad, <strong>golpes pesados</strong> rompe-guardias y acumula energía arcana para liberar la devastadora técnica definitiva: la <span class="text-purple-300 font-medium">Esfera Púrpura</span>.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-cyanNeon border border-cyanNeon/20">Combo Ligero</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-azureNeon border border-azureNeon/20">Impacto Pesado</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-purple-300 border border-arcanePurple/30">Esfera Púrpura</span>
+          </div>
+        </article>
+
+        <!-- Característica 2: Múltiples Mundos y Enemigos Únicos -->
+        <article class="glass-panel glass-panel-hover rounded-3xl p-7 relative overflow-hidden group">
+          <div class="w-14 h-14 rounded-2xl bg-cyanNeon/15 border border-cyanNeon/40 text-cyanNeon flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyanNeon transition-colors">
+            Múltiples Mundos y Enemigos Únicos
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Atraviesa reinos en formato panorámico <strong>16:9</strong> llenos de ruinas astrales, bosques bioluminiscentes y fortalezas abisales. Enfréntate a hordas sombrías y jefes guardianes con patrones únicos mientras evolucionas tu poder.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-cyanNeon border border-cyanNeon/20">Exploración 16:9</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-emeraldNeon border border-emeraldNeon/20">Jefes Épicos</span>
+          </div>
+        </article>
+
+        <!-- Característica 3: Banda Sonora Original y Controles Adaptables -->
+        <article class="glass-panel glass-panel-hover rounded-3xl p-7 relative overflow-hidden group">
+          <div class="w-14 h-14 rounded-2xl bg-emeraldNeon/15 border border-emeraldNeon/40 text-emeraldNeon flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 group-hover:text-emeraldNeon transition-colors">
+            Banda Sonora y Controles Adaptables
+          </h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-4">
+            Sumérgete con una <strong>banda sonora original integrada</strong> y efectos sonoros dinámicos. Juega con total comodidad gracias a la interfaz táctil responsiva en Android y controles directos de teclado en Windows.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-emeraldNeon border border-emeraldNeon/20">Táctil Android</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-void/70 text-azureNeon border border-azureNeon/20">Teclado Windows</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PANEL DE NOTAS DE LA VERSIÓN Y REQUISITOS DEL SISTEMA -->
+    <section id="requisitos" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-azureNeon/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Tabla Comparativa de Requisitos (7 columnas) -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-azureNeon">Especificaciones Técnicas</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Requisitos del Sistema</h2>
+            </div>
+            <span class="hidden sm:inline-block px-3 py-1 rounded-lg bg-midnight text-xs text-cyanNeon border border-cyanNeon/25">
+              Optimizado v1.0
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-azureNeon/20 text-xs uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 pr-4">Componente</th>
+                  <th class="py-3.5 px-4 text-emeraldNeon">Android (.APK)</th>
+                  <th class="py-3.5 pl-4 text-azureNeon">Windows (.EXE / .ZIP)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-sm">
+                <tr>
+                  <td class="py-3.5 pr-4 font-medium text-slate-200">Sistema Operativo</td>
+                  <td class="py-3.5 px-4 text-slate-300">Android 8.0 (Oreo) o superior</td>
+                  <td class="py-3.5 pl-4 text-slate-300">Windows 10 / 11 (64-bit)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-medium text-slate-200">Procesador (CPU)</td>
+                  <td class="py-3.5 px-4 text-slate-300">Quad-Core 1.8 GHz o superior</td>
+                  <td class="py-3.5 pl-4 text-slate-300">Intel Core i3 / AMD Ryzen 3+</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-medium text-slate-200">Memoria RAM</td>
+                  <td class="py-3.5 px-4 text-slate-300">2 GB mínimo (4 GB rec.)</td>
+                  <td class="py-3.5 pl-4 text-slate-300">4 GB mínimo (8 GB rec.)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-medium text-slate-200">Almacenamiento</td>
+                  <td class="py-3.5 px-4 text-slate-300">60 MB libres</td>
+                  <td class="py-3.5 pl-4 text-slate-300">120 MB libres</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-medium text-slate-200">Controles</td>
+                  <td class="py-3.5 px-4 text-slate-300">Pantalla táctil multitouch</td>
+                  <td class="py-3.5 pl-4 text-slate-300">Teclado (WASD / Flechas + Habilidades)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-medium text-slate-200">Conexión</td>
+                  <td class="py-3.5 px-4 text-emeraldNeon font-medium">100% Jugable Offline</td>
+                  <td class="py-3.5 px-4 text-azureNeon font-medium">100% Jugable Offline</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel de Notas de la Versión (5 columnas) -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border-arcanePurple/30">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-3 h-3 rounded-full bg-arcanePurple shadow-[0_0_12px_#9b46ff]"></span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Notas de la Versión v1.0</h3>
+          </div>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-5">Lanzamiento Oficial · Edición Noche Azul</p>
+
+          <ul class="space-y-4 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-full bg-emeraldNeon/20 text-emeraldNeon flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span><strong>Campaña Completa Disponible:</strong> Múltiples mundos interconectados con progresión de dificultad y guardianes finales.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-full bg-arcanePurple/25 text-purple-300 flex items-center justify-center shrink-0 text-xs font-bold">✦</span>
+              <span><strong>Técnica Definitiva Esfera Púrpura:</strong> Efectos de partículas arcanas mejorados y daño de área devastador.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-full bg-cyanNeon/20 text-cyanNeon flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span><strong>Controles Táctiles Calibrados (APK):</strong> Botones virtuales responsivos diseñados para evitar pulsaciones accidentales.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-full bg-azureNeon/20 text-azureNeon flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span><strong>Compilación Nativa Windows:</strong> Ejecutable ligero sin dependencias externas complejas y soporte 16:9 fluido.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. FOOTER ELEGANTE CON EMBLEMA 'R' -->
+  <footer class="relative z-10 border-t border-azureNeon/15 bg-void/90 backdrop-blur-lg mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-abyss border border-cyanNeon/30 p-1">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22e88a" />
+                <stop offset="50%" stop-color="#24c4b8" />
+                <stop offset="100%" stop-color="#3888ff" />
+              </linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="24" fill="#02040f" />
+            <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="#0a1845" transform="translate(6, 6)" />
+            <path d="M30 96V24h32c17 0 28 9.5 28 23.5 0 10.5-6.5 18-17 21l19 27.5H72L55 71h-8v25H30zm17-40h14c7.5 0 12-3.5 12-8.5s-4.5-8.5-12-8.5H47v17z" fill="url(#logoGradFooter)" />
+            <path d="M89 15 L92.2 27.8 L105 31 L92.2 34.2 L89 47 L85.8 34.2 L73 31 L85.8 27.8 Z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm text-white tracking-wider">EL REINO DE LA NOCHE AZUL</p>
+          <p class="text-xs text-slate-400">© 2026 Todos los derechos reservados · Edición Oficial</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+        <a href="#descargas" class="hover:text-cyanNeon transition-colors">Descargar APK</a>
+        <a href="#descargas" class="hover:text-azureNeon transition-colors">Descargar Windows</a>
+        <button type="button" onclick="openModal('modal-android')" class="hover:text-emeraldNeon transition-colors">Ayuda Android</button>
+        <button type="button" onclick="openModal('modal-windows')" class="hover:text-purple-300 transition-colors">Ayuda Windows</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODALES INTERACTIVOS (SIN ALERT() NATIVO)                 -->
+  <!-- ========================================================= -->
+
+  <!-- Modal 1: Guía Instalación Android (.APK) -->
+  <div id="modal-android" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 border-emeraldNeon/40 relative animate-fade-in">
+      <button onclick="closeModal('modal-android')" aria-label="Cerrar guía Android" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-void/80 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+        ✕
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-emeraldNeon/20 text-emeraldNeon text-xs font-bold uppercase">Guía Android</span>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-white mb-3">Cómo instalar el archivo .APK</h3>
+      <p class="text-sm text-slate-300 mb-5">
+        Al descargar el juego directamente desde la web oficial (fuera de Google Play), Android solicita un permiso rápido de seguridad:
+      </p>
+      <ol class="space-y-3.5 text-sm text-slate-200 mb-6">
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-emeraldNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+          <span>Pulsa en <strong>"Descargar para Android (.APK)"</strong> y espera a que finalice la descarga de <code class="text-emeraldNeon">El-Reino-de-la-Noche-Azul.apk</code>.</span>
+        </li>
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-emeraldNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+          <span>Abre el archivo desde la barra de notificaciones o tu carpeta <strong>Descargas</strong>.</span>
+        </li>
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-emeraldNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+          <span>Si aparece un aviso de seguridad, toca <strong>Ajustes</strong> y activa la casilla <strong>"Permitir desde esta fuente"</strong> (Instalar aplicaciones desconocidas).</span>
+        </li>
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-emeraldNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">4</span>
+          <span>Regresa atrás, presiona <strong>Instalar</strong> y ¡listo para jugar!</span>
+        </li>
+      </ol>
+      <button onclick="closeModal('modal-android')" class="w-full py-3 rounded-xl bg-emeraldNeon text-void font-bold text-sm hover:brightness-110 transition">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Guía Instalación Windows (.EXE / .ZIP) -->
+  <div id="modal-windows" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 border-azureNeon/40 relative">
+      <button onclick="closeModal('modal-windows')" aria-label="Cerrar guía Windows" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-void/80 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+        ✕
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <span class="px-3 py-1 rounded-full bg-azureNeon/20 text-azureNeon text-xs font-bold uppercase">Guía Windows PC</span>
+      </div>
+      <h3 class="font-display text-2xl font-bold text-white mb-3">Cómo ejecutar en Windows 10 / 11</h3>
+      <ol class="space-y-3.5 text-sm text-slate-200 mb-6">
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-azureNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+          <span>Descarga el paquete <code class="text-azureNeon">El-Reino-de-la-Noche-Azul-Windows.zip</code>.</span>
+        </li>
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-azureNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+          <span>Haz clic derecho sobre el archivo <strong>.ZIP</strong> y selecciona <strong>"Extraer todo..."</strong> en una carpeta de tu equipo.</span>
+        </li>
+        <li class="flex gap-3 p-3 rounded-2xl bg-void/65 border border-slate-800">
+          <span class="w-6 h-6 rounded-full bg-azureNeon text-void font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+          <span>Ejecuta <code class="text-cyanNeon">ElReinoDeLaNocheAzul.exe</code>. Si Windows SmartScreen muestra protección preventiva, pulsa en <strong>"Más información" → "Ejecutar de todas formas"</strong>.</span>
+        </li>
+      </ol>
+      <button onclick="closeModal('modal-windows')" class="w-full py-3 rounded-xl bg-azureNeon text-void font-bold text-sm hover:brightness-110 transition">
+        Cerrar Guía
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Centro Unificado de Instalación -->
+  <div id="modal-install-hub" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-8 border-cyanNeon/40 relative">
+      <button onclick="closeModal('modal-install-hub')" aria-label="Cerrar centro de guías" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-void/80 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+        ✕
+      </button>
+      <h3 class="font-display text-2xl font-bold text-white mb-2">Selecciona tu Plataforma</h3>
+      <p class="text-sm text-slate-300 mb-6">Consulta los pasos rápidos de instalación según el dispositivo donde jugarás:</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <button onclick="closeModal('modal-install-hub'); openModal('modal-android');" class="p-5 rounded-2xl bg-void/70 border border-emeraldNeon/35 hover:border-emeraldNeon text-left transition">
+          <span class="text-emeraldNeon font-bold block mb-1">Android (.APK)</span>
+          <span class="text-xs text-slate-400">Permisos de orígenes desconocidos e instalación móvil.</span>
+        </button>
+        <button onclick="closeModal('modal-install-hub'); openModal('modal-windows');" class="p-5 rounded-2xl bg-void/70 border border-azureNeon/35 hover:border-azureNeon text-left transition">
+          <span class="text-azureNeon font-bold block mb-1">Windows (.EXE / .ZIP)</span>
+          <span class="text-xs text-slate-400">Extracción del paquete comprimido y ejecución en PC.</span>
+        </button>
+      </div>
+      <button onclick="closeModal('modal-install-hub')" class="w-full py-2.5 rounded-xl bg-midnight text-slate-200 text-sm font-medium border border-slate-700">
+        Volver
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 4: Vista Previa de Controles e Interfaz -->
+  <div id="modal-web-preview" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-void/85 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-8 border-arcanePurple/50 relative">
+      <button onclick="closeModal('modal-web-preview')" aria-label="Cerrar vista previa" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-void/80 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+        ✕
+      </button>
+      <span class="px-3 py-1 rounded-full bg-arcanePurple/20 text-purple-300 text-xs font-bold uppercase">Esquema de Combate</span>
+      <h3 class="font-display text-2xl font-bold text-white mt-3 mb-4">Controles en Juego (16:9)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm mb-6">
+        <div class="p-4 rounded-2xl bg-void/75 border border-slate-800">
+          <h4 class="font-bold text-azureNeon mb-2">Teclado (Windows)</h4>
+          <ul class="space-y-1.5 text-slate-300 text-xs">
+            <li><strong class="text-white">A / D o Flechas:</strong> Desplazamiento</li>
+            <li><strong class="text-white">Espacio / W:</strong> Salto / Esquive</li>
+            <li><strong class="text-white">J / Clic Izq:</strong> Ataque Ligero</li>
+            <li><strong class="text-white">K / Clic Der:</strong> Ataque Pesado</li>
+            <li><strong class="text-purple-300">L / R:</strong> Técnica Esfera Púrpura</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-2xl bg-void/75 border border-slate-800">
+          <h4 class="font-bold text-emeraldNeon mb-2">Táctil (Android)</h4>
+          <ul class="space-y-1.5 text-slate-300 text-xs">
+            <li><strong class="text-white">Joystick Izquierdo:</strong> Movimiento fluido</li>
+            <li><strong class="text-white">Botón Salto:</strong> Impulso aéreo</li>
+            <li><strong class="text-white">Espada Rápida:</strong> Cadena ligera</li>
+            <li><strong class="text-white">Impacto Crítico:</strong> Golpe pesado</li>
+            <li><strong class="text-purple-300">Orbe Arcano:</strong> Esfera Púrpura</li>
+          </ul>
+        </div>
+      </div>
+      <button onclick="closeModal('modal-web-preview')" class="w-full py-3 rounded-xl bg-arcanePurple text-white font-bold text-sm hover:brightness-110 transition">
+        Listo para Descargar
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast de notificación elegante cuando se pulsa descargar con enlace placeholder -->
+  <div id="download-toast" class="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] glass-panel rounded-2xl p-4 border-cyanNeon/50 shadow-2xl translate-y-28 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl bg-cyanNeon/20 text-cyanNeon flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+      </div>
+      <div class="flex-1">
+        <h4 id="toast-title" class="text-sm font-bold text-white">Preparando descarga...</h4>
+        <p id="toast-message" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+      </div>
+      <button onclick="hideToast()" class="text-slate-400 hover:text-white text-xs">✕</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * CONFIGURACIÓN DE ENLACES REALES DE DESCARGA
+     * Reemplaza estas rutas por las URLs directas de tus archivos en GitHub Releases, Render o tu servidor:
+     * Ejemplo: 'https://github.com/tu-usuario/el-reino-noche-azul/releases/download/v1.0/El-Reino-de-la-Noche-Azul.apk'
+     */
+    const RELEASE_CONFIG = {
+      apkUrl: '#descargar-apk',
+      windowsUrl: '#descargar-windows'
+    };
+
+    // Aplicar enlaces configurados al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      const apkBtn = document.getElementById('btn-download-apk');
+      const winBtn = document.getElementById('btn-download-windows');
+      if (apkBtn && RELEASE_CONFIG.apkUrl) apkBtn.setAttribute('href', RELEASE_CONFIG.apkUrl);
+      if (winBtn && RELEASE_CONFIG.windowsUrl) winBtn.setAttribute('href', RELEASE_CONFIG.windowsUrl);
+    });
+
+    // Gestión elegante de clic en botones de descarga
+    let toastTimeout;
+    function handleDownloadClick(event, platformName, fileName) {
+      const href = event.currentTarget.getAttribute('href');
+      // Si el enlace sigue en modo placeholder (#descargar-...), mostramos aviso informativo en lugar de saltar arriba
+      if (!href || href.startsWith('#')) {
+        event.preventDefault();
+        showToast(
+          `Descarga ${platformName}`,
+          `Archivo listo para enlazar: "${fileName}". Sustituye el atributo href en RELEASE_CONFIG por tu URL real de GitHub Releases o Render.`
+        );
+      } else {
+        showToast(
+          `Iniciando descarga (${platformName})`,
+          `Descargando ${fileName}. Consulta la guía de instalación si necesitas ayuda.`
+        );
+      }
+    }
+
+    function showToast(title, message) {
+      const toast = document.getElementById('download-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 6500);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('download-toast');
+      toast.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+    }
+
+    // Control de Modales
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Cerrar modales al hacer clic fuera del cuadro o con tecla Escape
+    window.addEventListener('click', (e) => {
+      if (e.target.id && e.target.id.startsWith('modal-')) {
+        closeModal(e.target.id);
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[id^="modal-"]').forEach(m => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+
+    /**
+     * FONDO ANIMADO EN CANVAS: ESTRELLAS TITILANTES Y LUCIÉRNAGAS MÁGICAS
+     */
+    (function initNightSkyCanvas() {
+      const canvas = document.getElementById('night-sky-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let fireflies = [];
+
+      const palette = ['#24c4b8', '#3888ff', '#22e88a', '#9b46ff'];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createEntities();
+      }
+
+      function createEntities() {
+        const area = width * height;
+        const starCount = Math.min(130, Math.max(45, Math.floor(area / 14000)));
+        const fireflyCount = Math.min(38, Math.max(14, Math.floor(area / 45000)));
+
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.4 + 0.4,
+          alpha: Math.random(),
+          delta: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1)
+        }));
+
+        fireflies = Array.from({ length: fireflyCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 1.2,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45 - 0.12,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Dibujar estrellas titilantes
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.alpha += s.delta;
+          if (s.alpha >= 1 || s.alpha <= 0.15) s.delta *= -1;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(226, 241, 255, ${s.alpha.toFixed(2)})`;
+          ctx.fill();
+        }
+
+        // Dibujar luciérnagas mágicas flotantes
+        for (let i = 0; i < fireflies.length; i++) {
+          const f = fireflies[i];
+          f.x += f.vx + Math.sin(f.phase) * 0.15;
+          f.y += f.vy;
+          f.phase += 0.025;
+
+          if (f.x < -10) f.x = width + 10;
+          if (f.x > width + 10) f.x = -10;
+          if (f.y < -10) f.y = height + 10;
+          if (f.y > height + 10) f.y = -10;
+
+          const glowAlpha = 0.45 + Math.sin(f.phase) * 0.35;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.15, glowAlpha);
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = f.color;
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>
